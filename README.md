@@ -2,6 +2,14 @@
 
 An agent skill and a Python command for transcribing local audio and video. Cohere Transcribe 2.0 Nano runs offline once the checkpoint and dependencies are installed. The bundled Whisper and cloud workflow covers alternative backends and speaker diarization.
 
+## Install with skills.sh
+
+```sh
+npx skills add kinpoe-ray/transcribe-any --skill transcribe-any
+```
+
+This installs the agent skill, transcription script, and reference guide. To run Nano, set up FFmpeg, Python dependencies, and the model checkpoint as described below.
+
 ## Run Nano
 
 Install FFmpeg on your PATH. Use Python 3.11+ and a virtual environment. With the environment active, install a PyTorch build appropriate for your CPU or GPU. For example, the tested Windows NVIDIA setup used:
@@ -12,7 +20,7 @@ python -m pip install "transformers[torch,audio] @ git+https://github.com/huggin
 hf download CohereLabs/cohere-transcribe-2.0-nano --revision 5c711e69110b7a9759876fe2e1ad4d831ab7bdc8 --local-dir model --exclude "tests/*"
 ```
 
-Run from the repository root. An existing checkpoint works too. Supply its directory with `--model` or the `COHERE_NANO_MODEL` environment variable.
+Run from the installed skill directory or repository root. An existing checkpoint works too. Supply its directory with `--model` or the `COHERE_NANO_MODEL` environment variable.
 
 ```sh
 python -X utf8 scripts/transcribe_nano.py recording.m4a --model model
@@ -21,7 +29,7 @@ python -X utf8 scripts/transcribe_nano.py meeting.mp4 --model model --language z
 
 Output is plain text, one segment per line. CUDA is selected when available. Pass `--device cpu` to run on the CPU. Long recordings are decoded incrementally and cut near a low-energy point every 22–28 seconds. Speech at segment boundaries and proper names may need review. For speaker labels or word timing see the [backend guide](references/whisper-and-cloud.md).
 
-## Use as an agent skill
+## Manual skill installation
 
 Clone the repository as `transcribe-any` into your agent's skills directory, for example `~/.claude/skills/transcribe-any` for Claude Code. The agent reads [SKILL.md](SKILL.md). Configure the Python environment and checkpoint using the steps above.
 
