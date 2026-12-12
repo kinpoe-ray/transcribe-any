@@ -1,5 +1,11 @@
 # transcribe-any
 
+> **Moved:** This skill is now maintained in the [kinpoe-ray/agent-skills](https://github.com/kinpoe-ray/agent-skills/tree/main/skills/workflow/transcribe-any) collection. This standalone repository is archived and no longer receives updates.
+>
+> ```sh
+> npx skills add kinpoe-ray/agent-skills --skill transcribe-any
+> ```
+
 An agent skill and a Python command for transcribing local audio and video. Cohere Transcribe 2.0 Nano runs offline once the checkpoint and dependencies are installed. The bundled Whisper and cloud workflow covers alternative backends and speaker diarization.
 
 ## Install with skills.sh
